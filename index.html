@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ZenQR – Free, local QR Code Generator. SVG + PNG output, print-ready, ISO 18004 compliant." />
+  <meta name="theme-color" content="#9FA1FF" />
+  <meta property="og:title" content="ZenQR | Smart QR Generator" />
+  <meta property="og:description" content="Generate ISO-compliant QR codes. SVG + PNG export. 100% local — no data leaves your device." />
+  <title>ZenQR | Smart QR Generator</title>
+
+  <!-- Preconnect for faster font load -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Ambient background orbs -->
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1"  y="1"  width="16" height="16" rx="3" stroke="currentColor" stroke-width="2.2"/>
+            <rect x="5"  y="5"  width="8"  height="8"  rx="1.5" fill="currentColor"/>
+            <rect x="23" y="1"  width="16" height="16" rx="3" stroke="currentColor" stroke-width="2.2"/>
+            <rect x="27" y="5"  width="8"  height="8"  rx="1.5" fill="currentColor"/>
+            <rect x="1"  y="23" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2.2"/>
+            <rect x="5"  y="27" width="8"  height="8"  rx="1.5" fill="currentColor"/>
+            <rect x="23" y="23" width="6"  height="6"  rx="1" fill="currentColor" opacity=".85"/>
+            <rect x="31" y="23" width="6"  height="6"  rx="1" fill="currentColor" opacity=".55"/>
+            <rect x="23" y="31" width="6"  height="6"  rx="1" fill="currentColor" opacity=".55"/>
+            <rect x="31" y="31" width="6"  height="6"  rx="1" fill="currentColor" opacity=".85"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">Zen<span class="logo-accent">QR</span></span>
+          <span class="logo-sub">ISO 18004 · SVG · Print-Ready</span>
+        </div>
+      </div>
+
+      <label class="theme-toggle" title="Toggle dark / light mode" aria-label="Toggle dark mode">
+        <input type="checkbox" id="themeSwitch" />
+        <span class="toggle-track">
+          <i class="fas fa-sun"  aria-hidden="true"></i>
+          <i class="fas fa-moon" aria-hidden="true"></i>
+          <span class="toggle-knob"></span>
+        </span>
+      </label>
+    </header>
+
+    <!-- ═══════════ MAIN GRID ═══════════ -->
+    <main class="grid">
+
+      <!-- ── LEFT COLUMN ── -->
+      <div class="col-left">
+
+        <!-- 01 Content -->
+        <section class="card" aria-labelledby="sec-content">
+          <h2 class="sec-title" id="sec-content"><span class="sec-num">01</span> Content</h2>
+          <label class="field-lbl" for="qrText">Text / URL / Data</label>
+          <textarea
+            id="qrText"
+            rows="4"
+            placeholder="https://example.com  or any text…"
+            maxlength="2953"
+            spellcheck="false"
+            autocomplete="off"
+            aria-describedby="charRow"
+          ></textarea>
+          <div class="char-row" id="charRow">
+            <span class="char-num mono" id="charDisplay">0 / 2953</span>
+            <span class="char-hint mono" id="charHint"></span>
+          </div>
+        </section>
+
+        <!-- 02 Settings -->
+        <section class="card" aria-labelledby="sec-settings">
+          <h2 class="sec-title" id="sec-settings"><span class="sec-num">02</span> Settings</h2>
+
+          <div class="two-col">
+            <div class="field-group">
+              <label class="field-lbl" for="sizeSelect">Export Size</label>
+              <select id="sizeSelect">
+                <option value="256">256 px — Screen</option>
+                <option value="512" selected>512 px — Web / App</option>
+                <option value="1024">1024 px — Print small</option>
+                <option value="2048">2048 px — Print large</option>
+                <option value="3508">3508 px — A4 @ 300 DPI</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-lbl" for="eccSelect">
+                Error Correction
+                <span class="tipwrap" tabindex="0" aria-label="Error correction info">
+                  <i class="fas fa-circle-info" aria-hidden="true"></i>
+                  <span class="tipbox" role="tooltip">L=7% · M=15% · Q=25% · H=30% damage resilience</span>
+                </span>
+              </label>
+              <select id="eccSelect">
+                <option value="L">L — 7%  (Dense data)</option>
+                <option value="M" selected>M — 15% (Default)</option>
+                <option value="Q">Q — 25% (Stickers / logos)</option>
+                <option value="H">H — 30% (Max resilience)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="two-col mt-12">
+            <div class="field-group">
+              <label class="field-lbl" for="quietSelect">Quiet Zone</label>
+              <select id="quietSelect">
+                <option value="2">2 modules — Minimum</option>
+                <option value="4" selected>4 modules — ISO standard</option>
+                <option value="6">6 modules — Safe</option>
+                <option value="8">8 modules — Print safe</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-lbl" for="fmtSelect">Export Format</label>
+              <select id="fmtSelect">
+                <option value="both" selected>SVG + PNG (recommended)</option>
+                <option value="svg">SVG only</option>
+                <option value="png">PNG only</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Rounded toggle -->
+          <div class="toggle-row mt-14">
+            <label class="toggle-label" for="roundedChk">
+              <span class="toggle-title">Rounded finder corners</span>
+              <span class="toggle-sub">Cosmetic — may reduce scan rate on older readers</span>
+            </label>
+            <label class="pill-switch" aria-label="Toggle rounded corners">
+              <input type="checkbox" id="roundedChk" />
+              <span class="pill-track"><span class="pill-knob"></span></span>
+            </label>
+          </div>
+
+          <!-- Info notice -->
+          <div class="notice mt-12">
+            <i class="fas fa-shield-halved" aria-hidden="true"></i>
+            <span>QR modules are always <strong>black on white</strong> — ISO 18004 compliant, maximum scanner compatibility.</span>
+          </div>
+        </section>
+
+        <!-- 03 Export -->
+        <section class="card" aria-labelledby="sec-export">
+          <h2 class="sec-title" id="sec-export"><span class="sec-num">03</span> Export</h2>
+
+          <button id="generateBtn" class="btn-generate">
+            <i class="fas fa-bolt" aria-hidden="true"></i>
+            <span>Generate QR Code</span>
+            <kbd>Ctrl ↵</kbd>
+          </button>
+
+          <div class="export-grid mt-12">
+            <button id="dlSvgBtn" class="btn-dl" disabled aria-label="Download SVG">
+              <i class="fas fa-bezier-curve" aria-hidden="true"></i>
+              <span>SVG</span>
+              <small>Scalable</small>
+            </button>
+            <button id="dlPngBtn" class="btn-dl" disabled aria-label="Download PNG">
+              <i class="fas fa-image" aria-hidden="true"></i>
+              <span>PNG</span>
+              <small>Raster</small>
+            </button>
+            <button id="copyBtn" class="btn-dl" disabled aria-label="Copy to clipboard">
+              <i class="fas fa-copy" aria-hidden="true"></i>
+              <span>Copy</span>
+              <small>Clipboard</small>
+            </button>
+            <button id="shareBtn" class="btn-dl" disabled aria-label="Share">
+              <i class="fas fa-share-nodes" aria-hidden="true"></i>
+              <span>Share</span>
+              <small>Native</small>
+            </button>
+          </div>
+
+          <button id="clearBtn" class="btn-ghost mt-10">
+            <i class="fas fa-eraser" aria-hidden="true"></i> Clear all
+          </button>
+        </section>
+
+      </div><!-- /col-left -->
+
+      <!-- ── RIGHT COLUMN ── -->
+      <div class="col-right">
+
+        <!-- 04 Preview -->
+        <section class="card card-preview" aria-labelledby="sec-preview">
+          <div class="preview-header">
+            <h2 class="sec-title mb-0" id="sec-preview"><span class="sec-num">04</span> Preview</h2>
+            <div id="badgeRow" aria-live="polite"></div>
+          </div>
+
+          <!-- Stage: always white background, unaffected by theme -->
+          <div class="qr-stage" id="qrStage" role="img" aria-label="QR code preview">
+            <!-- Idle placeholder -->
+            <div class="qr-idle" id="qrIdle">
+              <svg class="idle-icon" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+                <rect x="4"  y="4"  width="28" height="28" rx="4" stroke="#d1d5db" stroke-width="2.5"/>
+                <rect x="10" y="10" width="16" height="16" rx="2" fill="#e5e7eb"/>
+                <rect x="40" y="4"  width="28" height="28" rx="4" stroke="#d1d5db" stroke-width="2.5"/>
+                <rect x="46" y="10" width="16" height="16" rx="2" fill="#e5e7eb"/>
+                <rect x="4"  y="40" width="28" height="28" rx="4" stroke="#d1d5db" stroke-width="2.5"/>
+                <rect x="10" y="46" width="16" height="16" rx="2" fill="#e5e7eb"/>
+                <rect x="40" y="40" width="8"  height="8"  rx="1" fill="#e5e7eb"/>
+                <rect x="52" y="40" width="8"  height="8"  rx="1" fill="#e5e7eb"/>
+                <rect x="64" y="40" width="4"  height="8"  rx="1" fill="#e5e7eb"/>
+                <rect x="40" y="52" width="8"  height="8"  rx="1" fill="#e5e7eb"/>
+                <rect x="52" y="52" width="8"  height="8"  rx="1" fill="#e5e7eb"/>
+                <rect x="40" y="64" width="8"  height="4"  rx="1" fill="#e5e7eb"/>
+                <rect x="64" y="60" width="4"  height="8"  rx="1" fill="#e5e7eb"/>
+              </svg>
+              <p class="idle-msg">Enter content &amp; click <strong>Generate</strong></p>
+              <p class="idle-sub">or press <kbd>Ctrl + Enter</kbd></p>
+            </div>
+
+            <!-- Generated QR output injected here -->
+            <div id="qrOut" class="qr-out" aria-live="polite"></div>
+          </div>
+
+          <div id="printTip" class="print-tip hidden">
+            <i class="fas fa-print" aria-hidden="true"></i>
+            <span>SVG ready — print at any size with zero quality loss.</span>
+          </div>
+        </section>
+
+        <!-- 05 History -->
+        <section class="card" aria-labelledby="sec-history">
+          <div class="hist-header">
+            <h2 class="sec-title mb-0" id="sec-history">
+              <span class="sec-num">05</span> History
+              <span class="hist-badge" id="histCount" aria-label="history count">0</span>
+            </h2>
+            <div class="hist-actions">
+              <button id="exportHistBtn" class="icon-btn" title="Export history as JSON" aria-label="Export history">
+                <i class="fas fa-download" aria-hidden="true"></i>
+              </button>
+              <button id="importHistBtn" class="icon-btn" title="Import history from JSON" aria-label="Import history">
+                <i class="fas fa-upload" aria-hidden="true"></i>
+              </button>
+              <button id="clearHistBtn" class="icon-btn danger" title="Clear all history" aria-label="Clear history">
+                <i class="fas fa-trash-alt" aria-hidden="true"></i>
+              </button>
+              <input type="file" id="importFile" accept=".json" style="display:none" aria-hidden="true" />
+            </div>
+          </div>
+
+          <div class="search-wrap">
+            <i class="fas fa-magnifying-glass search-ico" aria-hidden="true"></i>
+            <input type="search" id="histSearch" placeholder="Search history…" aria-label="Search QR history" />
+          </div>
+
+          <div class="hist-list" id="histList" role="list" aria-label="QR history">
+            <div class="hist-empty">
+              <i class="fas fa-clock-rotate-left" aria-hidden="true"></i>
+              <p>No QR codes yet</p>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /col-right -->
+    </main>
+
+    <footer class="footer">
+      <span>ZenQR — <strong>100% local</strong> processing. No data ever leaves your device.</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>ISO/IEC 18004 compliant</span>
+    </footer>
+
+  </div><!-- /app -->
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!--
+    qrcodejs by davidshimjs — the most browser-compatible QR library.
+    CDN: cdnjs (Cloudflare) — fast, globally distributed.
+    Exposes: window.QRCode (class-based, renders to canvas or img).
+  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
